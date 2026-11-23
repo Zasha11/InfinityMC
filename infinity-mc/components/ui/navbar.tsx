@@ -5,7 +5,11 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
-import styles from "./navbar.module.css";
+
+const navLinkClassName =
+  "relative flex cursor-pointer list-none items-center justify-between gap-1.5 px-1 py-3.5 text-sm font-semibold whitespace-nowrap no-underline hover:text-[#980e0d] min-[1200px]:justify-start min-[1200px]:px-0 min-[1200px]:py-3 [&::-webkit-details-marker]:hidden [&_svg]:text-[#76532e] [&_svg]:transition-transform [&_svg]:duration-160 [&_svg]:ease-[ease] motion-reduce:[&_svg]:transition-none";
+const activeLinkClassName =
+  "text-[#980e0d] after:absolute after:bottom-0 after:left-1 after:h-0.5 after:w-8 after:bg-(image:--brand-gold-gradient) after:content-[''] min-[1200px]:after:-right-2 min-[1200px]:after:-left-2 min-[1200px]:after:h-0.75 min-[1200px]:after:w-auto";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -169,11 +173,11 @@ export function Navbar() {
   }
 
   return (
-    <header className={styles.header} ref={headerRef}>
-      <div className={styles.container}>
+    <header className="relative z-30 shrink-0 border-b-2 border-gold-border bg-white text-[#291c17] [&_:is(a,button,summary):focus-visible]:rounded-[3px] [&_:is(a,button,summary):focus-visible]:outline-3 [&_:is(a,button,summary):focus-visible]:outline-[#b38a48] [&_:is(a,button,summary):focus-visible]:outline-offset-5" ref={headerRef}>
+      <div className="mx-auto grid min-h-23 max-w-360 grid-cols-[auto_1fr] items-center gap-x-6 px-6 py-4 min-[1200px]:min-h-31 min-[1200px]:gap-x-10 min-[1200px]:gap-y-5.5 min-[1200px]:px-12 max-[399px]:gap-x-3 max-[399px]:px-4">
         <Link
           href="/"
-          className={styles.brand}
+          className="flex w-fit items-center gap-3 no-underline min-[1200px]:gap-4.5"
           onClick={closeMenus}
           aria-label="Infinity Management Consultants home"
         >
@@ -182,21 +186,21 @@ export function Navbar() {
             alt="新英菲 Infinity"
             width={1413}
             height={1113}
-            className={styles.logo}
+            className="block h-auto w-22 shrink-0 min-[1200px]:w-28"
           />
-          <span className={styles.wordmark}>
+          <span className="max-w-45 font-[Georgia,serif] text-lg leading-[1.25] font-bold text-[#76532e] min-[1200px]:text-[21px] max-[399px]:text-base">
             Management<br />Consultants
           </span>
         </Link>
 
-        <div className={styles.contact}>
-          <span className={styles.language}>EN</span>
-          <span className={styles.contactItem}>
+        <div className="hidden items-center justify-end gap-5.5 text-xs font-semibold min-[1200px]:flex">
+          <span className="text-[#980e0d]">EN</span>
+          <span className="inline-flex items-center gap-2.5 border-l border-[#e4ded7] pl-5.5 no-underline [&_svg]:text-gold-dark">
             <Phone size={15} aria-hidden="true" />
             +60 82-XXX XXX
           </span>
           <a
-            className={styles.contactItem}
+            className="inline-flex items-center gap-2.5 border-l border-[#e4ded7] pl-5.5 no-underline [&_svg]:text-gold-dark"
             href="mailto:info@imconsultants.com.my"
           >
             <Mail size={16} aria-hidden="true" />
@@ -207,7 +211,7 @@ export function Navbar() {
         <button
           ref={toggleRef}
           type="button"
-          className={styles.toggle}
+          className="grid size-11 cursor-pointer place-items-center justify-self-end rounded-[5px] border border-[#e4ded7] bg-white text-[#980e0d] min-[1200px]:hidden"
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
           aria-controls="main-navigation"
@@ -219,9 +223,9 @@ export function Navbar() {
         <nav
           id="main-navigation"
           aria-label="Main navigation"
-          className={`${styles.navigation} ${open ? styles.isOpen : ""}`}
+          className={`col-span-full items-stretch gap-4.5 pt-5 pb-1 min-[1200px]:flex min-[1200px]:flex-row min-[1200px]:items-center min-[1200px]:justify-between min-[1200px]:gap-6 min-[1200px]:p-0 ${open ? "flex flex-col" : "hidden"}`}
         >
-          <ul className={styles.links}>
+          <ul className="m-0 flex w-full flex-1 list-none flex-col items-stretch gap-0 p-0 min-[1200px]:w-auto min-[1200px]:flex-row min-[1200px]:items-center min-[1200px]:justify-between min-[1200px]:gap-5 [&>li:last-child_ul]:left-auto [&>li:last-child_ul]:right-0">
             {navigation.map((item) => {
               const active =
                 item.href === "/"
@@ -231,14 +235,14 @@ export function Navbar() {
               return (
                 <li key={item.href}>
                   {item.children ? (
-                    <details className={styles.dropdown} name="navbar-service">
+                    <details className="relative [&[open]>summary_svg]:rotate-180" name="navbar-service">
                       <summary
-                        className={`${styles.navLink} ${active ? styles.active : ""}`}
+                        className={`${navLinkClassName} ${active ? activeLinkClassName : ""}`}
                       >
                         {item.label}
                         <ChevronDown size={13} aria-hidden="true" />
                       </summary>
-                      <ul className={styles.submenu}>
+                      <ul className="static my-1.5 min-w-0 list-none rounded-[6px] border border-[#eee8e1] border-t-3 border-t-gold bg-[#fcfaf7] p-2 min-[1200px]:absolute min-[1200px]:top-[calc(100%+8px)] min-[1200px]:-left-4 min-[1200px]:m-0 min-[1200px]:min-w-60 min-[1200px]:bg-white min-[1200px]:shadow-[0_12px_28px_#291c1714] [&_a]:block [&_a]:rounded-[3px] [&_a]:px-3 [&_a]:py-2.75 [&_a]:text-[13px] [&_a]:no-underline [&_a:hover]:bg-[#faf5ef] [&_a:hover]:text-[#980e0d]">
                         {item.children.map((child) => (
                           <li key={child.href}>
                             <Link href={child.href} onClick={closeMenus}>
@@ -253,7 +257,7 @@ export function Navbar() {
                       href={item.href}
                       onClick={closeMenus}
                       aria-current={pathname === item.href ? "page" : undefined}
-                      className={`${styles.navLink} ${active ? styles.active : ""}`}
+                      className={`${navLinkClassName} ${active ? activeLinkClassName : ""}`}
                     >
                       {item.label}
                     </Link>
@@ -262,7 +266,7 @@ export function Navbar() {
               );
             })}
           </ul>
-          <Link href="/contact" className={styles.enquire} onClick={closeMenus}>
+          <Link href="/contact" className="inline-flex items-center justify-center gap-3.5 self-start rounded-[5px] border border-gold bg-[linear-gradient(#ac1513,#8d0c0b)] px-5.5 py-3 text-[13px] font-semibold whitespace-nowrap text-white no-underline shadow-[inset_0_1px_0_#ffffff25] hover:bg-none hover:bg-[#7c0a09] min-[1200px]:self-auto min-[1200px]:px-5 min-[1200px]:py-2.5 min-[1200px]:text-sm" onClick={closeMenus}>
             Enquire Now
             <ArrowRight size={19} aria-hidden="true" />
           </Link>

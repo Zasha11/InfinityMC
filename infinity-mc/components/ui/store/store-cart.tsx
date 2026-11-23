@@ -78,7 +78,7 @@ export function StoreCart({
       )}
       <p className="mt-5 text-[#78685c]">
         Demo bag only. Checkout is not available. Your bag resets when you
-        leave this page.
+        leave the store or refresh the page.
       </p>
     </section>
   );

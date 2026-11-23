@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { MapPin, Building2, FileCheck2, BriefcaseBusiness } from "lucide-react";
 import { HeroSlideshow } from "@/app/pages/home/hero-slideshow";
 import styles from "./page.module.css";
@@ -82,9 +83,14 @@ export default function Home() {
         </div>
 
         <div className={styles.storeBrand} aria-hidden="true">
-          <span>IM</span>
-
-          <strong>InfinityMall</strong>
+          <Image
+            src="/infinity-mall-logo.png"
+            alt=""
+            width={1200}
+            height={350}
+            sizes="(max-width: 640px) 80vw, (max-width: 900px) 35vw, 420px"
+            className={styles.storeLogo}
+          />
 
           <small>Objects for a considered workday.</small>
         </div>

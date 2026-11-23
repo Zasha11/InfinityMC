@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StoreShell } from "@/components/ui/store/store-shell";
 
 export const metadata: Metadata = {
   title: "InfinityMall | Everyday work essentials",
@@ -11,5 +12,5 @@ export default function StoreLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <StoreShell>{children}</StoreShell>;
 }

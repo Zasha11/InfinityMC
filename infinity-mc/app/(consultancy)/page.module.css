@@ -21,14 +21,10 @@
   text-align: center;
   padding: 28px;
 }
-.storeBrand > span {
-  font:
-    italic 76px Georgia,
-    serif;
-}
-.storeBrand strong {
-  font-size: 22px;
-  letter-spacing: 0.14em;
+.storeLogo {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
 }
 .storeBrand small {
   font:
