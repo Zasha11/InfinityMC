@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { products } from "@/app/pages/store/store-data";
-import { ProductDetail } from "@/components/ui/store/product-detail";
+import { products } from "@/lib/store-data";
+import { ProductDetail } from "@/components/layout/product-detail";
 
 type Props = { params: Promise<{ productId: string }> };
 

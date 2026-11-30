@@ -1,4 +1,7 @@
-Sample photography for the InfinityMall concept collection, downloaded from Unsplash.
+Summer Breezer Squishy Peanut images (summer-breezer-peanut-*.png) were supplied by the user.
+Lucky Cat Squishy images (lucky-cat-squishy-*.png) were supplied by the user.
+
+The remaining sample photography for the InfinityMall concept collection was downloaded from Unsplash.
 These illustrate the demo products and should be replaced with actual product photos before selling.
 Source URLs (Unsplash License: https://unsplash.com/license):
 

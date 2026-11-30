@@ -1,5 +1,5 @@
 import { Minus, Plus, X } from "lucide-react";
-import { money, products, type Cart } from "@/app/pages/store/store-data";
+import { money, products, type Cart } from "@/lib/store-data";
 
 interface StoreCartProps {
   cart: Cart;
@@ -48,7 +48,7 @@ export function StoreCart({
                 <li key={product.id}>
                   <div>
                     <strong>{product.name}</strong>
-                    <span>{money(product.price * cart[product.id])}</span>
+                    <span>{money((product.price ?? 0) * cart[product.id])}</span>
                   </div>
                   <div className="flex items-center gap-3.5 text-[13px] [&_button]:grid [&_button]:size-11 [&_button]:cursor-pointer [&_button]:place-items-center [&_button]:border [&_button]:border-[#e9e0d5] [&_button]:bg-transparent">
                     <button
@@ -77,7 +77,7 @@ export function StoreCart({
         </>
       )}
       <p className="mt-5 text-[#78685c]">
-        Demo bag only. Checkout is not available. Your bag resets when you
+        Checkout is not available yet. Your bag resets when you
         leave the store or refresh the page.
       </p>
     </section>

@@ -1,6 +1,9 @@
+
+import infinityLogo from "@/assets/images/infinity-logo.png";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { officeAddress, officeMapsUrl } from "@/lib/office-location";
 
 const services = [
   "Branding & Franchising",
@@ -32,7 +35,7 @@ export function Footer() {
               aria-label="Infinity Management Consultants home"
             >
               <Image
-                src="/infinity-logo.png"
+                src={infinityLogo.src}
                 alt="新英菲 Infinity"
                 width={1413}
                 height={1113}
@@ -73,11 +76,9 @@ export function Footer() {
               <div>
                 <h4>Principal office · Kuching</h4>
                 <address>
-                  3rd Floor, Sublot 31, Lot 1303, Block 16 KCLD,
-                  <br />
-                  Gala City, Jalan Tun Jugah,
-                  <br />
-                  93350 Kuching, Sarawak, Malaysia
+                  <a href={officeMapsUrl} className="no-underline hover:underline hover:underline-offset-4">
+                    {officeAddress}, Malaysia
+                  </a>
                 </address>
               </div>
             </div>

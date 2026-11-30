@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { StoreShell } from "@/components/ui/store/store-shell";
+import { StoreShell } from "@/components/store/store-shell";
 
 export const metadata: Metadata = {
-  title: "InfinityMall | Everyday work essentials",
+  title: "InfinityMall | Squishies with personality",
   description:
-    "A concept store for thoughtful desk and work essentials. Demo storefront.",
+    "Meet Lucky Cat Squishy and Summer Breezer Squishy Peanut. Discover playful characters, browse their photos, and find a little joy for your everyday breaks.",
 };
 
 export default function StoreLayout({

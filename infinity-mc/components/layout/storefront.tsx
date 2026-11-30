@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { StoreHero } from "@/components/ui/store/store-hero";
-import { ProductCollection } from "@/components/ui/store/product-collection";
-import { StoreStory } from "@/components/ui/store/store-story";
-import { useStore } from "@/components/ui/store/store-shell";
+import { StoreBanner } from "@/components/store/store-banner";
+import { StoreHero } from "@/components/store/store-hero";
+import { ProductCollection } from "@/components/store/product-collection";
+import { StoreStory } from "@/components/store/store-story";
+import { useStore } from "@/components/store/store-shell";
 
 export function Storefront() {
   const [category, setCategory] = useState("All products");
@@ -12,6 +13,7 @@ export function Storefront() {
 
   return (
     <main>
+      <StoreBanner />
       <StoreHero />
       <ProductCollection category={category} message={message} onCategoryChange={setCategory} onAdd={add} />
       <StoreStory />

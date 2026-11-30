@@ -4,8 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, ChevronLeft, ChevronRight, Minus, Plus, ShoppingBag } from "lucide-react";
-import { money, products } from "@/app/pages/store/store-data";
-import { useStore } from "./store-shell";
+import { money, products } from "@/lib/store-data";
+import { useStore } from "@/components/store/store-shell";
 
 export function ProductDetail({ productId }: { productId: string }) {
   const product = products.find((item) => item.id === productId)!;
@@ -47,19 +47,19 @@ export function ProductDetail({ productId }: { productId: string }) {
               </button>
             ))}
           </div>
-          <p className="mt-3 text-sm text-[#78685c]">Sample photography for this concept collection; actual product details may differ.</p>
+          <p className="mt-3 text-sm text-[#78685c]">{product.photoNote ?? "Sample photography for this concept collection; actual product details may differ."}</p>
         </section>
 
         <section aria-labelledby="product-title" className="lg:sticky lg:top-8">
           <p className="mb-4 text-sm font-semibold tracking-[0.16em] text-gold-dark">{product.category.toUpperCase()}</p>
           <h1 id="product-title" className="font-[Georgia,serif] text-4xl leading-tight tracking-tight sm:text-5xl">{product.name}</h1>
           <p className="mt-4 text-base text-[#78685c]">{product.detail}</p>
-          <p className="mt-6 text-3xl font-medium">{money(product.price)}</p>
+          <p className="mt-6 text-3xl font-medium">{product.price === null ? "Price coming soon" : money(product.price)}</p>
           <p className="mt-7 text-base leading-8 text-[#78685c]">{product.description}</p>
           <ul className="my-7 space-y-3 border-y border-[#e9e0d5] py-6">
             {product.features.map((feature) => <li key={feature} className="flex gap-3 text-base"><Check size={18} className="mt-1 shrink-0 text-gold-dark" aria-hidden="true" />{feature}</li>)}
           </ul>
-          <div className="flex flex-wrap items-center gap-4">
+          {product.price !== null && <div className="flex flex-wrap items-center gap-4">
             <div role="group" aria-label="Product quantity" className="flex items-center border border-[#d8cabb]">
               <button type="button" aria-label="Decrease quantity" disabled={quantity === 1} onClick={() => setQuantity((current) => current - 1)} className="grid size-12 cursor-pointer place-items-center disabled:cursor-not-allowed disabled:opacity-30"><Minus size={16} /></button>
               <output aria-label="Quantity" className="min-w-10 text-center">{quantity}</output>
@@ -68,9 +68,9 @@ export function ProductDetail({ productId }: { productId: string }) {
             <button type="button" onClick={() => { add(product.id, product.name, quantity); setConfirmation(`${quantity} ${quantity === 1 ? "item" : "items"} added to your bag.`); }} className="flex min-h-12 min-w-48 flex-1 cursor-pointer items-center justify-center gap-3 bg-[#980e0d] px-6 py-3 text-base font-medium text-white transition-colors hover:bg-[#780b0a]">
               <ShoppingBag size={18} aria-hidden="true" />Add to bag · {money(product.price * quantity)}
             </button>
-          </div>
+          </div>}
           <p role="status" className="mt-4 min-h-6 text-sm text-[#78685c]">{confirmation}</p>
-          <p className="mt-3 text-sm leading-6 text-[#78685c]">Part of our demo collection. No real orders or payments are processed.</p>
+          <p className="mt-3 text-sm leading-6 text-[#78685c]">Explore our squishy collection. Checkout is not available yet.</p>
           <Link href="/store#collection" className="mt-8 inline-block text-sm underline underline-offset-4">Back to collection</Link>
         </section>
       </div>

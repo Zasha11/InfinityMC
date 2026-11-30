@@ -1,4 +1,4 @@
-import { Storefront } from "@/app/pages/store/storefront";
+import { Storefront } from "@/components/layout/storefront";
 
 export default function StorePage() {
   return <Storefront />;

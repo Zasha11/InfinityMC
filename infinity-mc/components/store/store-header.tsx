@@ -1,3 +1,5 @@
+
+import infinityMallLogo from "@/assets/images/infinity-mall-logo.png";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ShoppingBag } from "lucide-react";
@@ -16,8 +18,8 @@ export function StoreHeader({
   return (
     <>
           <div className="border-b-2 border-gold bg-[#980e0d] px-6 py-2.5 text-center text-[11px] tracking-[0.04em] text-[#fff6eb] [&_span]:ml-6 [&_span]:opacity-80 max-sm:[&_span]:mt-[5px] max-sm:[&_span]:ml-0 max-sm:[&_span]:block">
-            A little more intention. A better everyday.{" "}
-            <span>Concept store · Demo products</span>
+            A little squish. A little joy.{" "}
+            <span>Meet your new favourite squishy</span>
           </div>
           <header className="mx-auto flex max-w-360 items-center justify-between gap-7.5 border-b border-(--brand-gold-border) bg-white px-12 py-6.5 max-[1000px]:gap-5 max-[1000px]:p-6 max-sm:flex-wrap">
             <Link
@@ -26,7 +28,7 @@ export function StoreHeader({
               aria-label="InfinityMall store home"
             >
               <Image
-                src="/infinity-mall-logo.png"
+                src={infinityMallLogo.src}
                 alt="Infinity Mall"
                 width={1200}
                 height={350}
@@ -35,7 +37,7 @@ export function StoreHeader({
               />
             </Link>
             <nav aria-label="Store navigation" className="flex flex-wrap items-center gap-7.5 text-[13px] max-[1000px]:gap-4 max-sm:order-3 max-sm:w-full max-sm:justify-between max-sm:border-t max-sm:border-[#e9e0d5] max-sm:pt-4.5 [&_a]:no-underline [&_a:hover]:underline [&_a:hover]:underline-offset-[5px] [&_a:last-child:hover]:no-underline">
-              <Link href="/store#collection">Shop collection</Link>
+              <Link href="/store#collection">Shop squishies</Link>
               <Link href="/store#story">Our story</Link>
               <Link href="/" className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#980e0d] px-3.5 py-2.5 font-semibold text-[#980e0d] hover:bg-[#980e0d] hover:text-white hover:no-underline">
                 <ArrowLeft size={14} aria-hidden="true" /> Back to homepage

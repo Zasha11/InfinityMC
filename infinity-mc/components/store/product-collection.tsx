@@ -1,4 +1,4 @@
-import { categories, products } from "@/app/pages/store/store-data";
+import { categories, products } from "@/lib/store-data";
 import { ProductCard } from "./product-card";
 
 interface ProductCollectionProps {
@@ -22,10 +22,10 @@ export function ProductCollection({
     >
       <div className="flex items-end justify-between gap-6 max-sm:flex-col max-sm:items-start max-sm:gap-4 [&_h2]:font-[Georgia,serif] [&_h2]:text-[34px] [&_h2]:leading-[1.2] [&_h2]:tracking-[-0.025em] max-sm:[&_h2]:text-[29px] [&>span]:text-[11px] [&>span]:text-[#78685c]">
         <div>
-          <p className="mb-5 text-[10px] font-semibold tracking-[0.16em] text-gold-dark">LESS, BUT BETTER</p>
-          <h2 id="collection-heading">Find your everyday favourites.</h2>
+          <p className="mb-5 text-[10px] font-semibold tracking-[0.16em] text-gold-dark">FIND YOUR SQUISH</p>
+          <h2 id="collection-heading">Small characters. Big smiles.</h2>
         </div>
-        <span>{products.length} considered essentials</span>
+        <span>{products.length} squishy favourites</span>
       </div>
       <div className="my-7.5 flex flex-wrap gap-2 [&_button]:cursor-pointer [&_button]:rounded-[30px] [&_button]:border [&_button]:border-[#e9e0d5] [&_button]:bg-transparent [&_button]:px-4 [&_button]:py-2.5 [&_button]:text-xs [&_button[aria-pressed=true]]:border-gold [&_button[aria-pressed=true]]:bg-[#980e0d] [&_button[aria-pressed=true]]:text-white" aria-label="Filter products">
         {categories.map((item) => (
@@ -51,7 +51,7 @@ export function ProductCollection({
       </div>
       <p className="mt-6 min-h-5 text-xs text-[#78685c]" role="status">
         {message ||
-          "Browse our sample collection. No real orders or payments are processed."}
+          "Meet our squishies. Prices are coming soon; checkout is not available yet."}
       </p>
     </section>
   );

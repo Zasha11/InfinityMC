@@ -1,10 +1,10 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { products, type Cart } from "@/app/pages/store/store-data";
+import { products, type Cart } from "@/lib/store-data";
 import { StoreHeader } from "./store-header";
 import { StoreFooter } from "./store-footer";
-import { StoreCart } from "./store-cart";
+import { StoreCart } from "@/components/store/store-cart";
 
 const StoreContext = createContext<{
   add: (id: string, name: string, quantity?: number) => void;
@@ -22,9 +22,10 @@ export function StoreShell({ children }: { children: ReactNode }) {
   const [cartOpen, setCartOpen] = useState(false);
   const [message, setMessage] = useState("");
   const count = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
-  const total = products.reduce((sum, product) => sum + product.price * (cart[product.id] || 0), 0);
+  const total = products.reduce((sum, product) => sum + (product.price ?? 0) * (cart[product.id] || 0), 0);
 
   function add(id: string, name: string, quantity = 1) {
+    if (products.find((product) => product.id === id)?.price == null) return;
     setCart((current) => ({ ...current, [id]: (current[id] || 0) + quantity }));
     setMessage(`${name} added to your bag${quantity > 1 ? ` (${quantity})` : ""}.`);
   }
